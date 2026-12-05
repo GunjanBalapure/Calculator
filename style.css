@@ -1,0 +1,197 @@
+/* Base reset for consistent layout across browsers */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #111827;
+    color: #f9fafb;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+/* Visually hidden label for accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 360px;
+}
+
+/* Dark calculator body */
+.calculator {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.calculator-header {
+    margin-bottom: 14px;
+}
+
+.calculator-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #9ca3af;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Display field */
+.display-container {
+    margin-bottom: 16px;
+}
+
+.calculator-display {
+    width: 100%;
+    height: 72px;
+    padding: 12px 16px;
+    font-size: 1.85rem;
+    font-weight: 600;
+    text-align: right;
+    color: #f9fafb;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    outline: none;
+}
+
+.calculator-display.error {
+    color: #f87171;
+    font-size: 1.3rem;
+}
+
+/* CSS Grid for numeric keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    height: 58px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #f9fafb;
+    transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+/* Numeric and decimal buttons */
+.btn-number {
+    background-color: #374151;
+}
+
+.btn-number:hover {
+    background-color: #4b5563;
+}
+
+.btn-number:active {
+    background-color: #6b7280;
+    transform: scale(0.97);
+}
+
+/* Clear and All Clear buttons */
+.btn-control {
+    background-color: #4b5563;
+    color: #fca5a5;
+}
+
+.btn-control:hover {
+    background-color: #6b7280;
+}
+
+.btn-control:active {
+    background-color: #9ca3af;
+    color: #111827;
+    transform: scale(0.97);
+}
+
+/* Arithmetic operator and percentage buttons */
+.btn-operator {
+    background-color: #d97706;
+    color: #ffffff;
+}
+
+.btn-operator:hover {
+    background-color: #f59e0b;
+}
+
+.btn-operator:active {
+    background-color: #b45309;
+    transform: scale(0.97);
+}
+
+/* Equals button */
+.btn-equals {
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+.btn-equals:hover {
+    background-color: #34d399;
+}
+
+.btn-equals:active {
+    background-color: #059669;
+    transform: scale(0.97);
+}
+
+/* Wide zero button */
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Responsive adjustments for smaller mobile screens */
+@media (max-width: 400px) {
+    .calculator {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .calculator-display {
+        height: 62px;
+        font-size: 1.55rem;
+        padding: 10px 12px;
+    }
+
+    .calculator-display.error {
+        font-size: 1.15rem;
+    }
+
+    .keypad {
+        gap: 8px;
+    }
+
+    .btn {
+        height: 52px;
+        font-size: 1.15rem;
+    }
+}
